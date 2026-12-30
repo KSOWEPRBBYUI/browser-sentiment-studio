@@ -18,11 +18,13 @@ Studio runs a real open sentiment model directly in the browser instead:
 - **Free and account-free** — no API key, no sign-up, no usage limits.
 - **Fast to try** — prefilled examples give a first result in under a minute.
 
-## Features (v0.1)
+## Features (v0.2)
 
 - Single-text sentiment analysis with a confidence score and visual bar.
 - Batch analysis: one text per line, up to 50 lines, with a results table and
   a positive/negative summary.
+- Import a local `.txt` file for batch analysis (one text per line); the file
+  is read in your browser only and is not uploaded.
 - CSV export of batch results (`text,label,confidence`).
 - Prefilled example texts you can run with one click.
 - Clear loading status and a retry-friendly error message if the model

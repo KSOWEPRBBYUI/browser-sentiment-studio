@@ -160,6 +160,9 @@
       <div class="row">
         <button id="batch-button" class="primary" type="button">Analyze batch</button>
         <button id="download-csv" type="button" disabled>Download results as CSV</button>
+        <label class="file-import">Import a .txt file
+          <input id="batch-file" type="file" accept=".txt,text/plain">
+        </label>
       </div>
       <p id="batch-summary" class="muted" aria-live="polite"></p>
       <table id="batch-results">
