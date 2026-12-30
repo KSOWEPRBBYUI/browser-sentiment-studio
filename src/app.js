@@ -11,6 +11,7 @@ import {
   formatConfidence,
   resultsToCsv,
   summarizeResults,
+  normalizeImportedText,
 } from "./helpers.js";
 
 const MODEL_ID = "Xenova/distilbert-base-uncased-finetuned-sst-2-english";
@@ -25,6 +26,7 @@ const batchButton = document.querySelector("#batch-button");
 const batchSummary = document.querySelector("#batch-summary");
 const batchTableBody = document.querySelector("#batch-results tbody");
 const downloadButton = document.querySelector("#download-csv");
+const batchFileInput = document.querySelector("#batch-file");
 const exampleList = document.querySelector("#examples");
 
 let classifierPromise = null;
@@ -198,7 +200,31 @@ for (const example of EXAMPLES) {
 singleInput.value = EXAMPLES[0];
 batchInput.value = EXAMPLES.join("\n");
 
+// Import a local .txt file into the batch box. The file is read in the
+// browser only; nothing is uploaded. Validation reuses parseBatchInput so
+// the 50-line / 2,000-character limits apply exactly as for pasted text.
+async function handleBatchFile() {
+  const file = batchFileInput.files?.[0];
+  if (!file) return;
+  try {
+    const text = normalizeImportedText(await file.text());
+    const parsed = parseBatchInput(text);
+    if (!parsed.ok) {
+      setStatus(`Could not import ${file.name}: ${parsed.error}`, "error");
+      return;
+    }
+    batchInput.value = parsed.texts.join("\n");
+    setStatus(`Imported ${parsed.texts.length} lines from ${file.name}. Review them, then choose Analyze batch.`, "ready");
+    batchInput.focus();
+  } catch {
+    setStatus("That file could not be read. Please try a plain .txt file.", "error");
+  } finally {
+    batchFileInput.value = "";
+  }
+}
+
 singleButton.addEventListener("click", handleSingle);
 batchButton.addEventListener("click", handleBatch);
 downloadButton.addEventListener("click", downloadCsv);
+batchFileInput.addEventListener("change", handleBatchFile);
 setStatus("Model not loaded yet. It downloads on your first analysis, then runs locally.", "idle");

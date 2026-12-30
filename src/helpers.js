@@ -128,3 +128,8 @@ export function summarizeResults(results) {
   summary.averageConfidence = list.length === 0 ? 0 : scoreSum / list.length;
   return summary;
 }
+
+/** Strip a UTF-8 BOM from imported text so the first line stays clean. */
+export function normalizeImportedText(input) {
+  return typeof input === "string" ? input.replace(/^\uFEFF/, "") : "";
+}
