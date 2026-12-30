@@ -11,6 +11,7 @@ import {
   escapeCsvField,
   resultsToCsv,
   summarizeResults,
+  normalizeImportedText,
 } from "../src/helpers.js";
 
 test("validateText trims valid input", () => {
@@ -123,4 +124,9 @@ test("bundled examples are all valid single texts", () => {
   for (const example of EXAMPLES) {
     assert.equal(validateText(example).ok, true);
   }
+});
+
+test("normalizeImportedText strips a UTF-8 BOM and rejects non-strings", () => {
+  assert.equal(normalizeImportedText("\uFEFFGreat product\nAwful support"), "Great product\nAwful support");
+  assert.equal(normalizeImportedText(undefined), "");
 });
